@@ -1,6 +1,5 @@
 import React from 'react';
 import { CreditCard, Smartphone, Globe2, Snowflake, Wallet, BarChart3 } from 'lucide-react';
-import PricingBadge from '@/components/financial/PricingBadge';
 
 const CAPABILITIES = [
   { icon: Globe2, title: 'International spending', text: 'Pay in local currency wherever major cards are accepted.' },
@@ -27,15 +26,6 @@ export default function CardsShowcase() {
               Issue a virtual card instantly for online payments, and order a physical card for
               everyday spending, travel, and cash withdrawals where supported. Both are managed from
               the same Taper Payer account.
-            </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <PricingBadge tone="green">No upfront fees</PricingBadge>
-              <PricingBadge tone="blue">No monthly maintenance fees</PricingBadge>
-            </div>
-            <p className="mt-3 text-xs leading-relaxed text-slate-500">
-              Standard programmes only. Card issuance, transaction, currency conversion, and other
-              service fees may apply according to the provider’s terms.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-2">

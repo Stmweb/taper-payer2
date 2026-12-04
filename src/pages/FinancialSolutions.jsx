@@ -1,27 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { base44 } from '@/api/base44Client';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import FinancialHero from '@/components/financial/FinancialHero';
-import PricingHighlights from '@/components/financial/PricingHighlights';
 import SolutionCategories from '@/components/financial/SolutionCategories';
-import PricingBanner from '@/components/financial/PricingBanner';
-import MembershipPricing from '@/components/financial/MembershipPricing';
 import CardsShowcase from '@/components/financial/CardsShowcase';
 import WhiteLabelSection from '@/components/financial/WhiteLabelSection';
-import PricingComparison from '@/components/financial/PricingComparison';
-import FinancialFAQ from '@/components/financial/FinancialFAQ';
 import PartnerSection from '@/components/financial/PartnerSection';
-import { FALLBACK_PRODUCTS } from '@/lib/financialPricing';
 import { ShieldCheck } from 'lucide-react';
 
 const DESCRIPTION =
-  'Taper Payer financial solutions: virtual and physical payment cards, business payment tools, institutional programmes, and white-label fintech infrastructure. No monthly or upfront fees on standard programmes.';
+  'Taper Payer financial solutions: virtual and physical payment cards, business payment tools, institutional programmes, and white-label fintech infrastructure.';
 
 export default function FinancialSolutions() {
   const location = useLocation();
-  const [products, setProducts] = useState(FALLBACK_PRODUCTS);
 
   useEffect(() => {
     document.title = 'Cards & Financial Solutions | Taper Payer';
@@ -32,20 +24,6 @@ export default function FinancialSolutions() {
       document.head.appendChild(meta);
     }
     meta.setAttribute('content', DESCRIPTION);
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    base44.entities.FinancialProduct
-      .filter({ is_active: true }, { sort: 'display_order', limit: 20 })
-      .then((res) => {
-        const items = Array.isArray(res) ? res : res?.items ?? [];
-        if (active && items.length) setProducts(items);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
   }, []);
 
   useEffect(() => {
@@ -71,14 +49,9 @@ export default function FinancialSolutions() {
         </div>
       </div>
 
-      <PricingHighlights />
-      <SolutionCategories products={products} />
-      <PricingBanner />
-      <MembershipPricing products={products} />
+      <SolutionCategories />
       <CardsShowcase />
       <WhiteLabelSection />
-      <PricingComparison products={products} />
-      <FinancialFAQ />
       <PartnerSection />
       <SiteFooter />
     </div>

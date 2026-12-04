@@ -1,7 +1,6 @@
 import React from 'react';
 import GlobeVisualization from '@/components/hero/GlobeVisualization';
 import CardMockups from '@/components/financial/CardMockups';
-import PricingBadge from '@/components/financial/PricingBadge';
 
 export default function FinancialHero() {
   return (
@@ -53,11 +52,7 @@ export default function FinancialHero() {
               </a>
             </div>
 
-            <div className="mt-6">
-              <PricingBadge tone="dark">No upfront fees · No monthly maintenance fees</PricingBadge>
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-white/50">
+            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-white/50">
               <span className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#61AF39]" /> Provider approval required
               </span>

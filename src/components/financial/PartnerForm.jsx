@@ -124,12 +124,6 @@ export default function PartnerForm() {
 
       {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p>}
 
-      <p className="rounded-xl border border-[#61AF39]/30 bg-[#61AF39]/5 px-4 py-3 text-xs leading-relaxed text-slate-600">
-        <span className="font-semibold text-slate-900">Standard programmes:</span> no upfront fees and
-        no monthly maintenance fees. Custom programmes may require additional fees based on branding,
-        customization, and integration needs.
-      </p>
-
       <button
         type="submit"
         disabled={status === 'submitting'}

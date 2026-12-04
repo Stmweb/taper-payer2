@@ -116,13 +116,7 @@ Email Address: ${form.email_address}
 Date Signed: ${form.date_signed}
       `.trim();
 
-      await base44.integrations.Core.SendEmail({
-        to: 'support@taperpayer.com',
-        subject: `Taper Payer INC Order Form: ${form.partner_name}`,
-        body,
-      });
-
-      // Save to database
+      // Save the order first so the automatic partner confirmation always fires
       await base44.entities.OrderFormSubmission.create({
         partner_name: form.partner_name,
         billing_address: form.billing_address,
@@ -144,8 +138,13 @@ Date Signed: ${form.date_signed}
         status: 'new',
       });
 
-      // The partner confirmation email is sent automatically by the
-      // "Order Confirmation Email" workflow when the order record is created.
+      // Internal notification to the Taper Payer team
+      await base44.integrations.Core.SendEmail({
+        to: 'taperpayer@gmail.com',
+        subject: `Taper Payer INC Order Form: ${form.partner_name}`,
+        body,
+      });
+
       setSubmitted(true);
     } catch (err) {
       setError('Something went wrong. Please try again.');

@@ -29,6 +29,7 @@ import PINModal from '@/components/PINModal';
 import { usePageConfig } from '@/hooks/usePageConfig';
 import PromoCarousel from '@/components/topup/PromoCarousel';
 import GlobeVisualization from '@/components/hero/GlobeVisualization';
+import GlobalFintechSection from '@/components/home/GlobalFintechSection';
 import { useAuth } from '@/lib/AuthContext';
 import { useAppAuth } from '@/lib/AppAuthContext';
 import SignupModal from '@/components/SignupModal';
@@ -445,6 +446,9 @@ export default function TaperPayerHome() {
 
       {/* Promo Carousel */}
       <PromoCarousel />
+
+      {/* Global Fintech Solutions */}
+      {!isSectionHidden('financial-solutions-section') && <GlobalFintechSection />}
 
       {/* Why Choose Us */}
       {!isSectionHidden('why-choose-section') && (

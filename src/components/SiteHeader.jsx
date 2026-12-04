@@ -1,13 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Menu, X, LogOut } from 'lucide-react';
+import { Menu, X, LogOut, ChevronDown } from 'lucide-react';
 import SignupModal from '@/components/SignupModal';
+import { FINANCIAL_LINKS } from '@/components/financial/financialLinks';
 import { useAppAuth } from '@/lib/AppAuthContext';
 
 export default function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const [finOpen, setFinOpen] = useState(false);
+  const [finMobileOpen, setFinMobileOpen] = useState(false);
   const { user, logout } = useAppAuth();
 
   return (
@@ -39,6 +42,38 @@ export default function SiteHeader() {
             <Link to="/TaperPayerHowItWorks" className="text-slate-700 dark:text-gray-200 text-sm lg:text-base font-medium hover:text-[#3D7BB7] transition-colors">How It Works</Link>
             <Link to="/TaperPayerRates" className="text-slate-700 dark:text-gray-200 text-sm lg:text-base font-medium hover:text-[#3D7BB7] transition-colors">Exchange Rates</Link>
             <Link to="/TaperPayerTopUp" className="text-slate-700 dark:text-gray-200 text-sm lg:text-base font-medium hover:text-[#3D7BB7] transition-colors">Taper Mobile</Link>
+            <div
+              className="relative"
+              onMouseEnter={() => setFinOpen(true)}
+              onMouseLeave={() => setFinOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setFinOpen((v) => !v)}
+                aria-expanded={finOpen}
+                className="flex items-center gap-1 text-slate-700 dark:text-gray-200 text-sm lg:text-base font-medium hover:text-[#3D7BB7] transition-colors"
+              >
+                <span className="lg:hidden">Solutions</span>
+                <span className="hidden lg:inline">Financial Solutions</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${finOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {finOpen && (
+                <div className="absolute left-0 top-full z-50 w-64 pt-3">
+                  <div className="rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+                    {FINANCIAL_LINKS.map((item) => (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        onClick={() => setFinOpen(false)}
+                        className="block rounded-lg px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#3D7BB7] dark:text-gray-300 dark:hover:bg-slate-800"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
             <Link to="/TaperPayerContact" className="text-slate-700 dark:text-gray-200 text-sm lg:text-base font-medium hover:text-[#3D7BB7] transition-colors">Contact</Link>
             {user ? (
               <div className="flex items-center gap-3">
@@ -84,6 +119,31 @@ export default function SiteHeader() {
             <Link to="/TaperPayerHowItWorks" className="block text-white/90 font-medium hover:text-white transition-colors py-2">How It Works</Link>
             <Link to="/TaperPayerRates" className="block text-white/90 font-medium hover:text-white transition-colors py-2">Exchange Rates</Link>
             <Link to="/TaperPayerTopUp" className="block text-white/90 font-medium hover:text-white transition-colors py-2">Taper Mobile</Link>
+            <div>
+              <button
+                type="button"
+                onClick={() => setFinMobileOpen((v) => !v)}
+                className="flex w-full items-center justify-between text-white/90 font-medium hover:text-white transition-colors py-2"
+                aria-expanded={finMobileOpen}
+              >
+                Financial Solutions
+                <ChevronDown className={`w-4 h-4 transition-transform ${finMobileOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {finMobileOpen && (
+                <div className="ml-2 mt-1 space-y-1 border-l border-white/25 pl-3">
+                  {FINANCIAL_LINKS.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="block text-white/80 text-sm font-medium hover:text-white transition-colors py-1.5"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
             <Link to="/TaperPayerContact" className="block text-white/90 font-medium hover:text-white transition-colors py-2">Contact</Link>
             <div className="pt-3 space-y-3">
               {user ? (

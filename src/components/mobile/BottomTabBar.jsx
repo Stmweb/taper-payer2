@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, TrendingUp, HelpCircle, UserCircle } from 'lucide-react';
+import { Home, TrendingUp, HelpCircle, UserCircle, CreditCard } from 'lucide-react';
 
 const tabs = [
   { name: 'Home',         icon: Home,        path: '/' },
+  { name: 'Solutions',    icon: CreditCard,  path: '/financial-solutions' },
   { name: 'Rates',        icon: TrendingUp,  path: '/TaperPayerRates' },
   { name: 'How It Works', icon: HelpCircle,  path: '/TaperPayerHowItWorks' },
   { name: 'Profile',      icon: UserCircle,  path: '/MobileProfile' },

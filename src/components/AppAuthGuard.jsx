@@ -21,6 +21,7 @@ const PUBLIC_PATHS = [
   '/TaperPayerCookies',
   '/TaperPayerAML',
   '/TaperPayerCompliance',
+  '/financial-solutions',
 ];
 
 function useIsMobile() {

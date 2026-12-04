@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Globe, Instagram } from 'lucide-react';
+import { FINANCIAL_LINKS } from '@/components/financial/financialLinks';
 
 export default function SiteFooter() {
   return (
     <footer id="contact" className="bg-white text-slate-700 py-16 border-t border-slate-200">
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
           <div>
             <img src="https://media.base44.com/images/public/695c31d62d68bbb4ef8cc5b3/1bfa6df02_TaperPayerVeryGood.png" alt="Taper Payer Logo" className="w-56 h-auto mb-4 mix-blend-multiply" />
             <p className="text-slate-500 text-lg mb-4">Your trusted partner for secure and efficient global money transfers.</p>
@@ -26,6 +27,19 @@ export default function SiteFooter() {
               <li><Link to="/TaperPayerHowItWorks" className="hover:text-slate-900 transition-colors flex items-center gap-2"><span style={{ color: '#61AF39' }}>›</span> How It Works</Link></li>
               <li><Link to="/TaperPayerRates" className="hover:text-slate-900 transition-colors flex items-center gap-2"><span style={{ color: '#61AF39' }}>›</span> Exchange Rates</Link></li>
               <li><Link to="/TaperPayerTopUp" className="hover:text-slate-900 transition-colors flex items-center gap-2"><span style={{ color: '#61AF39' }}>›</span> Taper Mobile</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold mb-4 text-xl text-slate-800">Financial Solutions</h4>
+            <ul className="space-y-3 text-slate-500">
+              {FINANCIAL_LINKS.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="hover:text-slate-900 transition-colors flex items-center gap-2">
+                    <span style={{ color: '#F88F2B' }}>›</span> {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

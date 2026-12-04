@@ -1,0 +1,104 @@
+{
+  "name": "FinancialSolutionInquiry",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string",
+      "description": "Applicant full name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Applicant email address"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Applicant phone number"
+    },
+    "country": {
+      "type": "string",
+      "description": "Country of residence or operation"
+    },
+    "company_name": {
+      "type": "string",
+      "description": "Company or institution name, when applicable"
+    },
+    "solution_type": {
+      "type": "string",
+      "enum": [
+        "personal",
+        "business",
+        "institutional",
+        "white_label",
+        "partnership"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "pink",
+        "gray"
+      ],
+      "description": "Financial solution the applicant is interested in"
+    },
+    "monthly_volume": {
+      "type": "string",
+      "description": "Estimated monthly processing volume"
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "Additional details from the applicant"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "qualified",
+        "closed"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "green",
+        "gray"
+      ],
+      "default": "new",
+      "description": "Internal follow-up status"
+    },
+    "source_page": {
+      "type": "string",
+      "description": "Page the inquiry was submitted from"
+    }
+  },
+  "required": [
+    "full_name",
+    "email",
+    "solution_type"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

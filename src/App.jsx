@@ -48,6 +48,7 @@ import AdminPushNotifications from './pages/AdminPushNotifications';
 import AdminBlindpayDashboard from './pages/AdminBlindpayDashboard';
 import AdminMasterWallet from './pages/AdminMasterWallet';
 import MyWallet from './pages/MyWallet';
+import FinancialSolutions from './pages/FinancialSolutions';
 import AppAuthGuard from '@/components/AppAuthGuard';
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -209,6 +210,7 @@ const AuthenticatedApp = () => {
         <Route path="/AdminBlindpayDashboard" element={<AdminBlindpayDashboard />} />
         <Route path="/AdminMasterWallet" element={<AdminMasterWallet />} />
         <Route path="/MyWallet" element={<LayoutWrapper currentPageName="MyWallet"><MyWallet /></LayoutWrapper>} />
+        <Route path="/financial-solutions" element={<LayoutWrapper currentPageName="FinancialSolutions"><FinancialSolutions /></LayoutWrapper>} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
     </AnimatedRoutes>

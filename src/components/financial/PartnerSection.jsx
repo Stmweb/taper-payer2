@@ -44,6 +44,19 @@ export default function PartnerSection() {
                 );
               })}
             </div>
+
+            <div className="mt-8 rounded-xl border border-[#61AF39]/30 bg-[#61AF39]/5 p-4">
+              <p className="text-sm font-semibold text-slate-900">
+                No monthly fees. No upfront fees.
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                Standard programmes have no upfront fees and no monthly maintenance fees. Custom
+                programmes may require additional fees for branding, customization, and integration.
+              </p>
+              <a href="#pricing" className="mt-2 inline-block text-xs font-semibold text-[#2F7A18] underline">
+                See full pricing
+              </a>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">

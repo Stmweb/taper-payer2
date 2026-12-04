@@ -43,6 +43,7 @@ import TaperPayerAppStoreLanding from './pages/TaperPayerAppStoreLanding';
 import TaperPayerPartnerTerms from './pages/TaperPayerPartnerTerms';
 import OrderForm from './pages/OrderForm';
 import AdminOrderForms from './pages/AdminOrderForms';
+import AdminFinancialProducts from './pages/AdminFinancialProducts';
 import BackendAPIDocs from './pages/BackendAPIDocs';
 import AdminPushNotifications from './pages/AdminPushNotifications';
 import AdminBlindpayDashboard from './pages/AdminBlindpayDashboard';
@@ -205,6 +206,7 @@ const AuthenticatedApp = () => {
         <Route path="/legal/partner-terms" element={<TaperPayerPartnerTerms />} />
         <Route path="/OrderForm" element={<OrderForm />} />
         <Route path="/AdminOrderForms" element={<AdminOrderForms />} />
+        <Route path="/AdminFinancialProducts" element={<AdminFinancialProducts />} />
         <Route path="/BackendAPIDocs" element={<BackendAPIDocs />} />
         <Route path="/AdminPushNotifications" element={<AdminPushNotifications />} />
         <Route path="/AdminBlindpayDashboard" element={<AdminBlindpayDashboard />} />

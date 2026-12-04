@@ -1,9 +1,12 @@
 import React from 'react';
 import { UserRound, Building2, Landmark, Check } from 'lucide-react';
+import PricingBadge from '@/components/financial/PricingBadge';
+import { findProduct, money } from '@/lib/financialPricing';
 
 const CATEGORIES = [
   {
     id: 'personal',
+    tier: 'individual',
     icon: UserRound,
     accent: '#3D7BB7',
     tag: 'Individual Membership',
@@ -18,10 +21,11 @@ const CATEGORIES = [
       'Family member cards',
       'Real-time spend controls',
     ],
-    cta: 'Start a personal application',
+    cta: 'Get Started',
   },
   {
     id: 'business',
+    tier: 'corporate',
     icon: Building2,
     accent: '#61AF39',
     tag: 'Business Solutions',
@@ -36,10 +40,11 @@ const CATEGORIES = [
       'Expense tracking and reporting',
       'Multi-user account access',
     ],
-    cta: 'Talk to our business team',
+    cta: 'Get Started',
   },
   {
     id: 'institutional',
+    tier: 'institutional',
     icon: Landmark,
     accent: '#F88F2B',
     tag: 'Institutional Solutions',
@@ -54,11 +59,11 @@ const CATEGORIES = [
       'Compliance and monitoring tooling',
       'Dedicated programme management',
     ],
-    cta: 'Request an institutional briefing',
+    cta: 'Request a Custom Quote',
   },
 ];
 
-export default function SolutionCategories() {
+export default function SolutionCategories({ products = [] }) {
   return (
     <section className="bg-white py-16 md:py-24">
       <div className="container mx-auto px-5 md:px-6">
@@ -78,6 +83,14 @@ export default function SolutionCategories() {
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           {CATEGORIES.map((c) => {
             const Icon = c.icon;
+            const product = findProduct(products, c.tier);
+            const pricingLabel =
+              c.tier === 'institutional'
+                ? 'Custom programmes available'
+                : `${money(product?.upfront_fee, product?.fee_currency)} upfront · ${money(
+                    product?.monthly_fee,
+                    product?.fee_currency
+                  )} monthly`;
             return (
               <article
                 key={c.id}
@@ -94,6 +107,13 @@ export default function SolutionCategories() {
                   {c.tag}
                 </p>
                 <h3 className="mt-2 text-xl font-bold leading-snug text-slate-900">{c.headline}</h3>
+
+                <div className="mt-3">
+                  <PricingBadge tone={c.tier === 'institutional' ? 'orange' : 'green'}>
+                    {pricingLabel}
+                  </PricingBadge>
+                </div>
+
                 <p className="mt-3 text-sm leading-relaxed text-slate-500">{c.description}</p>
 
                 <ul className="mt-5 space-y-2.5">
@@ -120,7 +140,8 @@ export default function SolutionCategories() {
         </div>
 
         <p className="mt-8 text-center text-xs text-slate-400">
-          All programmes are subject to provider approval, identity verification, and commercial
+          Zero fees apply to upfront and monthly maintenance fees on standard programmes. All
+          programmes are subject to provider approval, identity verification, and commercial
           agreement.
         </p>
       </div>

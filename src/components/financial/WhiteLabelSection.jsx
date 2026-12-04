@@ -1,5 +1,6 @@
 import React from 'react';
 import { Palette, Layers, ShieldCheck, Plug, Rocket, Users } from 'lucide-react';
+import PricingBadge from '@/components/financial/PricingBadge';
 
 const ITEMS = [
   { icon: Palette, title: 'Your brand, front to back', text: 'Cards, app screens, and communications presented under your name.' },
@@ -49,9 +50,14 @@ export default function WhiteLabelSection() {
 
         <div className="mt-10 flex flex-col items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-lg font-semibold">Building a programme of your own?</h3>
+            <PricingBadge tone="dark">Custom programme pricing</PricingBadge>
+            <h3 className="mt-3 text-lg font-semibold">Building a programme of your own?</h3>
             <p className="mt-1 text-sm text-white/55">
               Share your objectives and we will prepare an indicative programme outline.
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-white/45">
+              Standard white-label programmes carry no upfront or monthly maintenance fees. Custom
+              builds are quoted separately based on branding and integration scope.
             </p>
           </div>
           <a
